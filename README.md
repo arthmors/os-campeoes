@@ -49,23 +49,23 @@ O projeto foi desenvolvido e testado localmente durante a maior parte do process
 
 ### Início
 
-![Página inicial](prints/inicio.png)
+![Início](inicio.png)
 
 ### Partidas
 
-![Calendário de partidas](prints/partidas.png)
+![Partidas](partidas.png)
 
 ### Clubes
 
-![Clubes participantes](prints/clubes.png)
+![Clubes](clubes.png)
 
 ### Artilheiros
 
-![Artilharia](prints/artilheiros.png)
+![Artilheiros](artilheiros.png)
 
 ### Hall da Fama
 
-![Hall da Fama](prints/hall-da-fama.png)
+![Hall da Fama](hall-da-fama.png)
 
 ## Fontes
 
