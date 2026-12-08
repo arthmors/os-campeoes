@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS CAMPEÕES — UEFA Champions League</title>
+  <meta name="description" content="Acompanhe a UEFA Champions League: partidas, classificação, clubes, artilharia e estatísticas com dados da SportScore API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/inicio" aria-label="OS CAMPEÕES — página inicial">
+        <svg class="brand-pulse" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14v9a7 7 0 0 1-14 0V4ZM9 7H4v4a6 6 0 0 0 6 6M23 7h5v4a6 6 0 0 1-6 6M16 20v7M10 28h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-text">OS <em>CAMPEÕES</em></span>
+      </a>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+        <a class="nav-link" href="#/inicio" data-nav="inicio">Início</a>
+        <a class="nav-link" href="#/partidas" data-nav="partidas">Partidas</a>
+        <a class="nav-link" href="#/times" data-nav="times">Clubes</a>
+        <a class="nav-link" href="#/jogadores" data-nav="jogadores">Artilheiros</a>
+        <a class="nav-link" href="#/hall" data-nav="hall">Hall da Fama</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="icon-btn" id="btn-refresh" type="button" title="Atualizar dados" aria-label="Atualizar dados">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-theme" type="button" title="Alternar tema" aria-label="Alternar tema claro/escuro">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-search" type="button" title="Pesquisar" aria-label="Abrir pesquisa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="icon-btn fav-link" id="btn-favs" href="#/favoritos" title="Favoritos" aria-label="Ver favoritos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <span class="fav-count" id="fav-count" hidden>0</span>
+        </a>
+        <button class="icon-btn menu-btn" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="view" id="view-inicio" aria-labelledby="spot-title">
+
+      <section class="spotlight" id="spotlight" aria-roledescription="carrossel" aria-label="Destaques da semana">
+        <div class="spot-slides" id="spot-slides"><article class="spot-slide is-active"><div class="spot-bg no-photo"></div><div class="spot-shade"></div><div class="spot-content" style="opacity:1"><p class="spot-comp">UEFA Champions League</p><h2 class="spot-teams">Carregando jogos…</h2><p class="spot-desc">Se os dados não aparecerem, recarregue a página.</p></div></article></div>
+        <h1 class="spot-kicker" id="spot-title">Destaques <em>da semana</em></h1>
+        <button class="spot-arrow spot-prev" id="spot-prev" type="button" aria-label="Destaque anterior">‹</button>
+        <button class="spot-arrow spot-next" id="spot-next" type="button" aria-label="Próximo destaque">›</button>
+        <div class="spot-dots" id="spot-dots" role="group" aria-label="Escolher destaque"></div>
+        <p class="sr-only" id="spot-live" aria-live="polite"></p>
+      </section>
+
+      <div class="container">
+        <div class="week-link"><a class="link-more" href="#/partidas">Ver calendário de partidas ▸</a></div>
+        <section class="block" aria-labelledby="t-dest">
+          <header class="block-head">
+            <h2 class="block-title" id="t-dest">Classificação <em>e artilharia</em></h2>
+          </header>
+          <div class="highlights">
+            <article class="panel panel-table">
+              <h3 class="panel-title">Classificação</h3>
+              <div id="home-table"><p class="muted">Carregando classificação…</p></div>
+            </article>
+            <article class="panel panel-scorers">
+              <h3 class="panel-title">Artilheiros</h3>
+              <div id="home-scorers"><p class="muted">Carregando artilheiros…</p></div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="view" id="view-partidas" hidden aria-labelledby="t-partidas">
+      <div class="container">
+        <header class="page-head">
+          <p class="eyebrow">Acompanhe</p>
+          <h1 class="page-title" id="t-partidas">Partidas</h1>
+        </header>
+        <form class="toolbar" id="matches-form" role="search" aria-label="Filtrar partidas">
+          <label class="field field-grow"><span>Equipe</span><input type="search" id="f-q" placeholder="Buscar por nome da equipe" autocomplete="off"></label>
+          <label class="field"><span>Data</span><select id="f-day"></select></label>
+          <label class="field"><span>Status</span>
+            <select id="f-status">
+              <option value="all">Todos</option>
+              <option value="live">Ao vivo</option>
+              <option value="finished">Finalizadas</option>
+              <option value="scheduled">Próximas</option>
+            </select>
+          </label>
+          <label class="field"><span>Ordenar</span>
+            <select id="f-sort">
+              <option value="time">Horário</option>
+              <option value="name">Nome (mandante)</option>
+            </select>
+          </label>
+        </form>
+        <p class="result-count" id="matches-count" aria-live="polite"></p>
+        <div id="matches-list" class="match-grid"></div>
+        <nav class="pager" id="matches-pager" aria-label="Paginação das partidas"></nav>
+      </div>
+    </section>
+
+    <section class="view" id="view-times" hidden aria-labelledby="t-times">
+      <div class="container">
+        <header class="page-head">
+          <p class="eyebrow">Clubes participantes da Champions</p>
+          <h1 class="page-title" id="t-times">Clubes participantes</h1>
+        </header>
+        <form class="toolbar" id="teams-form" role="search" aria-label="Filtrar times">
+          <label class="field field-grow"><span>Buscar</span><input type="search" id="t-q" placeholder="Nome do time" autocomplete="off"></label>
+          <label class="field"><span>Ordenar</span>
+            <select id="t-sort">
+              <option value="name">Nome</option>
+              <option value="matches">Mais partidas</option>
+            </select>
+          </label>
+        </form>
+        <div id="teams-list" class="team-grid"></div>
+        <nav class="pager" id="teams-pager" aria-label="Paginação dos times"></nav>
+      </div>
+    </section>
+
+    <section class="view" id="view-time" hidden aria-label="Perfil do time">
+      <div id="team-detail"></div>
+    </section>
+
+    <section class="view" id="view-jogadores" hidden aria-labelledby="t-jogadores">
+      <div class="container">
+        <header class="page-head">
+          <p class="eyebrow">Artilharia da Champions League</p>
+          <h1 class="page-title" id="t-jogadores">Artilheiros</h1>
+        </header>
+        <form class="toolbar" id="players-form" role="search" aria-label="Filtrar jogadores">
+          <label class="field field-grow"><span>Buscar</span><input type="search" id="p-q" placeholder="Nome do jogador ou time" autocomplete="off"></label>
+          <label class="field"><span>Ordenar</span>
+            <select id="p-sort">
+              <option value="goals">Gols</option>
+              <option value="assists">Assistências</option>
+              <option value="name">Nome</option>
+            </select>
+          </label>
+        </form>
+        <div id="players-list" class="player-grid"></div>
+        <nav class="pager" id="players-pager" aria-label="Paginação dos jogadores"></nav>
+      </div>
+    </section>
+
+    <section class="view" id="view-jogador" hidden aria-label="Perfil do jogador">
+      <div id="player-detail"></div>
+    </section>
+
+    <section class="view" id="view-hall" hidden>
+      <div class="container hall">
+        <header class="hall-intro">
+          <p class="eyebrow">Desde 1955</p>
+          <h1 class="page-title">Hall da <em>Fama</em></h1>
+        </header>
+        <div class="hall-records">
+          <article><span>Maior campeão</span><strong>15</strong><h2>Real Madrid</h2><small>títulos europeus</small></article>
+          <article><span>Maior artilheiro</span><strong>140</strong><h2>Cristiano Ronaldo</h2><small>gols na competição</small></article>
+          <article><span>Mais partidas</span><strong>183</strong><h2>Cristiano Ronaldo</h2><small>jogos disputados</small></article>
+        </div>
+        <div class="hall-rankings">
+          <section class="panel"><h2 class="panel-title">Maiores campeões</h2><p class="muted">Desde a Taça dos Campeões de 1955/56.</p><div id="hall-clubs"></div></section>
+          <section class="panel"><h2 class="panel-title">Artilheiros históricos</h2><p class="muted">Gols sem contar as fases classificatórias.</p><div id="hall-scorers"></div></section>
+        </div>
+        <section class="panel hall-facts"><h2 class="panel-title">Outros recordes</h2><p><b>17 gols</b> — Cristiano Ronaldo em 2013/14, recorde em uma edição.</p><p><b>120 gols</b> — Lionel Messi pelo Barcelona, recorde por um único clube.</p><p><b>5 títulos seguidos</b> — Real Madrid, de 1956 a 1960.</p></section>
+        <p class="hall-source">Dados históricos consultados em dezembro de 2026. Fonte: <a href="https://www.uefa.com/uefachampionsleague/history/rankings/" target="_blank" rel="noopener">UEFA</a> · <a href="https://www.uefa.com/uefachampionsleague/news/0257-0e910cf2494a-5185150de9d4-1000--all-time-top-scorers/" target="_blank" rel="noopener">Artilharia histórica</a>. Os números não são atualizados pela API.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-favoritos" hidden aria-labelledby="t-favoritos">
+      <div class="container">
+        <header class="page-head">
+          <p class="eyebrow">Salvos neste navegador</p>
+          <h1 class="page-title" id="t-favoritos">Favoritos</h1>
+        </header>
+        <div id="favs-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="match-dialog" class="dialog dialog-wide" aria-label="Detalhes da partida">
+    <button class="dialog-close" type="button" data-close aria-label="Fechar">×</button>
+    <div id="match-detail"></div>
+  </dialog>
+
+  <dialog id="search-dialog" class="dialog" aria-label="Pesquisa">
+    <button class="dialog-close" type="button" data-close aria-label="Fechar">×</button>
+    <form id="search-form" role="search">
+      <label class="search-big">
+        <span class="sr-only">Pesquisar clubes, jogadores e partidas da Champions</span>
+        <input type="search" id="search-input" placeholder="Clubes, jogadores e partidas da Champions…" autocomplete="off">
+      </label>
+    </form>
+    <div id="search-history" class="chips"></div>
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="brand-text">OS <em>CAMPEÕES</em></span>
+      <p>
+        <a href="https://sportscore.com/" target="_blank" rel="noopener">Powered by SportScore</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="api.js?v=6"></script>
+  <script src="utilidades.js?v=6"></script>
+  <script src="partidas.js?v=6"></script>
+  <script src="clubes.js?v=6"></script>
+  <script src="artilheiros.js?v=6"></script>
+  <script src="hall.js?v=6"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>
